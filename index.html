@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glamorous Salon — Enter Site</title>
+    <meta name="description" content="Login or create your account to access Glamorous Salon & Spa.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --clr-bg-main: #FAFAFA;
+            --clr-bg-sec: #F5EFEB;
+            --clr-accent: #C2A892;
+            --clr-accent-dark: #A38671;
+            --clr-text-main: #332C27;
+            --clr-text-light: #665D56;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Lato', sans-serif;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #FAFAFA 0%, #F0E8E0 100%);
+            padding: 1rem;
+        }
+
+        /* ── Card ── */
+        .auth-card {
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 25px 60px rgba(163, 134, 113, 0.18);
+            width: 100%;
+            max-width: 440px;
+            padding: 3rem 3.5rem;
+            animation: fadeUp 0.7s ease forwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #C2A892, #A38671, #332C27);
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ── Logo ── */
+        .logo-area {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .logo-text {
+            font-family: var(--font-heading);
+            font-size: 2.4rem;
+            font-weight: 600;
+            color: var(--clr-accent-dark);
+            letter-spacing: 2px;
+        }
+
+        .logo-sub {
+            font-size: 0.85rem;
+            color: var(--clr-text-light);
+            font-style: italic;
+            margin-top: 0.2rem;
+        }
+
+        /* ── Tabs ── */
+        .tab-row {
+            display: flex;
+            background: var(--clr-bg-sec);
+            border-radius: 10px;
+            padding: 4px;
+            margin-bottom: 2rem;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 0.65rem;
+            border: none;
+            background: none;
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border-radius: 8px;
+            color: var(--clr-text-light);
+            transition: var(--transition);
+        }
+
+        .tab-btn.active {
+            background: #fff;
+            color: var(--clr-accent-dark);
+            font-weight: 700;
+            box-shadow: 0 2px 8px rgba(163, 134, 113, 0.15);
+        }
+
+        /* ── Form ── */
+        .form-panel {
+            display: none;
+        }
+
+        .form-panel.active {
+            display: block;
+            animation: fadeUp 0.3s ease forwards;
+        }
+
+        .field-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .field-group label {
+            display: block;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--clr-text-light);
+            margin-bottom: 0.4rem;
+        }
+
+        .field-group .input-wrap {
+            position: relative;
+        }
+
+        .field-group .input-wrap i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--clr-accent);
+            font-size: 0.9rem;
+        }
+
+        .field-group input {
+            width: 100%;
+            padding: 0.85rem 1rem 0.85rem 2.6rem;
+            border: 1.5px solid #EBEBEB;
+            border-radius: 9px;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            background: #FAFAFA;
+            color: var(--clr-text-main);
+            transition: var(--transition);
+        }
+
+        .field-group input:focus {
+            outline: none;
+            border-color: var(--clr-accent);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(194, 168, 146, 0.15);
+        }
+
+        /* ── Primary Button ── */
+        .primary-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #A38671, #332C27);
+            color: #fff;
+            padding: 1rem;
+            border: none;
+            border-radius: 9px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            font-weight: 700;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+        }
+
+        .primary-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(163, 134, 113, 0.3);
+        }
+
+        /* ── Messages ── */
+        .msg {
+            font-size: 0.85rem;
+            margin-top: 1rem;
+            padding: 0.7rem 1rem;
+            border-radius: 7px;
+            display: none;
+            text-align: center;
+        }
+
+        .msg.error {
+            background: #FFF3CD;
+            color: #856404;
+            border: 1px solid #ffc107;
+        }
+
+        .msg.success {
+            background: #D4EDDA;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        /* ── Divider ── */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin: 1.2rem 0;
+            color: #ccc;
+            font-size: 0.8rem;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #eee;
+        }
+
+        /* ── Hint ── */
+        .hint {
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--clr-text-light);
+            margin-top: 1.2rem;
+        }
+
+        .hint a {
+            color: var(--clr-accent-dark);
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .hint a:hover {
+            text-decoration: underline;
+        }
+
+        /* ── Shake animation ── */
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            20%,
+            60% {
+                transform: translateX(-8px);
+            }
+
+            40%,
+            80% {
+                transform: translateX(8px);
+            }
+        }
+
+        .shake {
+            animation: shake 0.4s ease;
+        }
+
+        @media (max-width: 480px) {
+            .auth-card {
+                padding: 2.5rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="auth-card" id="auth-card">
+
+        <!-- Logo -->
+        <div class="logo-area">
+            <div class="logo-text">Glamorous.</div>
+            <div class="logo-sub">Salon &amp; Spa — Member Access</div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tab-row">
+            <button class="tab-btn active" id="tab-login-btn" onclick="switchTab('login')">
+                <i class="fas fa-right-to-bracket"></i> &nbsp;Login
+            </button>
+            <button class="tab-btn" id="tab-signup-btn" onclick="switchTab('signup')">
+                <i class="fas fa-user-plus"></i> &nbsp;Sign Up
+            </button>
+        </div>
+
+        <!-- ── LOGIN PANEL ── -->
+        <div class="form-panel active" id="panel-login">
+            <div class="field-group">
+                <label for="login-email">Email Address</label>
+                <div class="input-wrap">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="login-email" placeholder="you@example.com" autocomplete="email">
+                </div>
+            </div>
+            <div class="field-group">
+                <label for="login-password">Password</label>
+                <div class="input-wrap">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="login-password" placeholder="Enter your password"
+                        autocomplete="current-password">
+                </div>
+            </div>
+
+            <button class="primary-btn" id="login-btn">
+                <i class="fas fa-arrow-right-to-bracket"></i> Enter Site
+            </button>
+            <div class="msg error" id="login-error"></div>
+
+            <div class="divider">or</div>
+
+            <div class="hint">Don't have an account? <a onclick="switchTab('signup')">Create one →</a></div>
+        </div>
+
+        <!-- ── SIGN UP PANEL ── -->
+        <div class="form-panel" id="panel-signup">
+            <div class="field-group">
+                <label for="signup-name">Full Name</label>
+                <div class="input-wrap">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="signup-name" placeholder="Jane Doe">
+                </div>
+            </div>
+            <div class="field-group">
+                <label for="signup-email">Email Address</label>
+                <div class="input-wrap">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="signup-email" placeholder="you@example.com" autocomplete="email">
+                </div>
+            </div>
+            <div class="field-group">
+                <label for="signup-password">Password</label>
+                <div class="input-wrap">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="signup-password" placeholder="Create a password">
+                </div>
+            </div>
+            <div class="field-group">
+                <label for="signup-confirm">Confirm Password</label>
+                <div class="input-wrap">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="signup-confirm" placeholder="Repeat your password">
+                </div>
+            </div>
+
+            <button class="primary-btn" id="signup-btn">
+                <i class="fas fa-user-plus"></i> Create Account &amp; Enter
+            </button>
+            <div class="msg error" id="signup-error"></div>
+            <div class="msg success" id="signup-success"></div>
+
+            <div class="divider">or</div>
+
+            <div class="hint">Already have an account? <a onclick="switchTab('login')">Login →</a></div>
+        </div>
+
+        <!-- Admin Shortcut -->
+        <div style="text-align: center; margin-top: 1.5rem; border-top: 1px solid #f0f0f0; padding-top: 1rem;">
+            <a href="admin.html"
+                style="font-size: 0.75rem; color: #ccc; text-decoration: none; text-transform: uppercase; letter-spacing: 1px; transition: all 0.3s ease;"
+                onmouseover="this.style.color='#A38671'" onmouseout="this.style.color='#ccc'">
+                <i class="fas fa-shield-halved"></i> Admin Access
+            </a>
+        </div>
+
+    </div><!-- /auth-card -->
+
+    <script>
+        // ── Helpers ──────────────────────────────────────────────────────────
+        const USERS_KEY = 'glamorous_users';
+
+        function getUsers() {
+            return JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+        }
+        function saveUsers(users) {
+            localStorage.setItem(USERS_KEY, JSON.stringify(users));
+        }
+
+        // ── Tab Switch ───────────────────────────────────────────────────────
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.form-panel').forEach(p => p.classList.remove('active'));
+            document.getElementById('tab-' + tab + '-btn').classList.add('active');
+            document.getElementById('panel-' + tab).classList.add('active');
+            // clear messages
+            ['login-error', 'signup-error', 'signup-success'].forEach(id => {
+                document.getElementById(id).style.display = 'none';
+            });
+        }
+
+        function showMsg(id, text, type = 'error') {
+            const el = document.getElementById(id);
+            el.textContent = text;
+            el.className = 'msg ' + type;
+            el.style.display = 'block';
+        }
+
+        function shake() {
+            const card = document.getElementById('auth-card');
+            card.classList.remove('shake');
+            void card.offsetWidth;
+            card.classList.add('shake');
+            setTimeout(() => card.classList.remove('shake'), 500);
+        }
+
+        // ── LOGIN ────────────────────────────────────────────────────────────
+        document.getElementById('login-btn').addEventListener('click', () => {
+            const email = document.getElementById('login-email').value.trim().toLowerCase();
+            const pass = document.getElementById('login-password').value;
+
+            if (!email || !pass) {
+                showMsg('login-error', '⚠ Please fill in all fields.');
+                shake(); return;
+            }
+
+            const users = getUsers();
+            const user = users.find(u => u.email === email && u.password === pass);
+
+            if (!user) {
+                showMsg('login-error', '✕ Incorrect email or password. Please try again.');
+                shake(); return;
+            }
+
+            // Store session
+            localStorage.setItem('glamorous_current_email', user.email);
+            localStorage.setItem('glamorous_current_name', user.name);
+
+            // Redirect to salon site
+            window.location.href = 'fjj.html';
+        });
+
+        // Allow Enter key
+        document.getElementById('login-password').addEventListener('keydown', e => {
+            if (e.key === 'Enter') document.getElementById('login-btn').click();
+        });
+
+        // ── SIGN UP ──────────────────────────────────────────────────────────
+        document.getElementById('signup-btn').addEventListener('click', () => {
+            const name = document.getElementById('signup-name').value.trim();
+            const email = document.getElementById('signup-email').value.trim().toLowerCase();
+            const pass = document.getElementById('signup-password').value;
+            const confirm = document.getElementById('signup-confirm').value;
+
+            if (!name || !email || !pass || !confirm) {
+                showMsg('signup-error', '⚠ Please fill in all fields.');
+                shake(); return;
+            }
+
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showMsg('signup-error', '⚠ Please enter a valid email address.');
+                shake(); return;
+            }
+
+            if (pass.length < 6) {
+                showMsg('signup-error', '⚠ Password must be at least 6 characters.');
+                shake(); return;
+            }
+
+            if (pass !== confirm) {
+                showMsg('signup-error', '✕ Passwords do not match.');
+                shake(); return;
+            }
+
+            const users = getUsers();
+            if (users.find(u => u.email === email)) {
+                showMsg('signup-error', '✕ An account with this email already exists. Please login.');
+                shake(); return;
+            }
+
+            // Create new user
+            const newUser = {
+                id: Date.now().toString(),
+                name: name,
+                email: email,
+                password: pass,
+                joined: new Date().toISOString()
+            };
+            users.push(newUser);
+            saveUsers(users);
+
+            // Also create a matching profile in glamorous_profiles
+            const profiles = JSON.parse(localStorage.getItem('glamorous_profiles') || '[]');
+            if (!profiles.find(p => p.email === email)) {
+                profiles.push({
+                    id: newUser.id,
+                    name: name,
+                    email: email,
+                    phone: '',
+                    preference: '',
+                    date: new Date().toISOString()
+                });
+                localStorage.setItem('glamorous_profiles', JSON.stringify(profiles));
+            }
+
+            // Store session and redirect
+            localStorage.setItem('glamorous_current_email', email);
+            localStorage.setItem('glamorous_current_name', name);
+
+            showMsg('signup-success', `✓ Account created! Welcome, ${name.split(' ')[0]}! Redirecting…`, 'success');
+            setTimeout(() => { window.location.href = 'fjj.html'; }, 1500);
+        });
+
+        // Allow Enter key on confirm field
+        document.getElementById('signup-confirm').addEventListener('keydown', e => {
+            if (e.key === 'Enter') document.getElementById('signup-btn').click();
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,2184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glamorous Salon & Spa</title>
+    <style>
+        /* Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+
+        /* CSS Variables - Beige Theme */
+        :root {
+            --clr-bg-main: #FAFAFA;
+            /* Off white */
+            --clr-bg-sec: #F5EFEB;
+            /* Soft beige */
+            --clr-accent: #C2A892;
+            /* Warm tan */
+            --clr-accent-dark: #A38671;
+            /* Mocha */
+            --clr-text-main: #332C27;
+            /* Dark brown */
+            --clr-text-light: #665D56;
+            /* Lighter brown */
+
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Lato', sans-serif;
+
+            --transition: all 0.3s ease;
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--clr-bg-main);
+            color: var(--clr-text-main);
+            line-height: 1.6;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: var(--font-heading);
+            font-weight: 400;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Container */
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--clr-bg-sec);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--clr-accent);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--clr-accent-dark);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(250, 250, 250, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(194, 168, 146, 0.2);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--clr-accent-dark);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links li a {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--clr-text-light);
+            transition: var(--transition);
+        }
+
+        .nav-links li a:hover {
+            color: var(--clr-accent-dark);
+        }
+
+        .book-btn {
+            background-color: var(--clr-accent);
+            color: #fff;
+            padding: 0.6rem 1.5rem;
+            border: none;
+            cursor: pointer;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        .book-btn:hover {
+            background-color: var(--clr-accent-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--clr-text-main);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background-color: var(--clr-bg-sec);
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            flex: 1;
+            padding-right: 2rem;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--clr-text-main);
+        }
+
+        .hero h1 span {
+            font-style: italic;
+            color: var(--clr-accent-dark);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--clr-text-light);
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+        }
+
+        .hero-image {
+            flex: 1;
+            height: 100%;
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 40%;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            border-bottom-left-radius: 40px;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 6rem 0;
+            background-color: var(--clr-bg-main);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--clr-text-main);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--clr-text-light);
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: minmax(200px, auto);
+            gap: 2rem;
+        }
+
+        .services-grid.bento {
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: minmax(200px, auto);
+        }
+
+        .service-card {
+            background-color: #fff;
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(194, 168, 146, 0.15);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(163, 134, 113, 0.15);
+            border-color: var(--clr-accent);
+        }
+
+        .bento-large {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--clr-accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--clr-text-main);
+        }
+
+        .service-card p {
+            font-size: 0.95rem;
+            color: var(--clr-text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-price {
+            font-weight: 700;
+            color: var(--clr-accent-dark);
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card .book-this-btn {
+            background: var(--clr-bg-sec);
+            color: var(--clr-text-main);
+            padding: 0.7rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .service-card .book-this-btn:hover {
+            background: var(--clr-accent);
+            color: #fff;
+        }
+
+        /* Back to Top */
+        #back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 45px;
+            height: 45px;
+            background: var(--clr-accent-dark);
+            color: #fff;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        #back-to-top:hover {
+            background: var(--clr-text-main);
+            transform: translateY(-5px);
+        }
+
+        /* Booking Section */
+        .booking {
+            padding: 6rem 0;
+            background-color: var(--clr-bg-sec);
+        }
+
+        .booking-container {
+            display: flex;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .booking-text {
+            flex: 1;
+        }
+
+        .booking-form {
+            flex: 1;
+            background-color: #fff;
+            padding: 3rem;
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.03);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #EBEBEB;
+            border-radius: 4px;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            background-color: #FAFAFA;
+            color: var(--clr-text-main);
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--clr-accent);
+            background-color: #fff;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background-color: var(--clr-text-main);
+            color: #fff;
+            padding: 1rem;
+            border: none;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .submit-btn:hover {
+            background-color: var(--clr-accent-dark);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--clr-text-main);
+            color: #fff;
+            padding: 4rem 0 2rem;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            color: var(--clr-accent);
+            margin-bottom: 1rem;
+        }
+
+        .footer-text {
+            color: #A09D9A;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .social-links a {
+            color: #fff;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--clr-accent);
+        }
+
+        .copyright {
+            color: #7A7672;
+            font-size: 0.8rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+        }
+
+        /* Visibility Utilities */
+        .mobile-only {
+            display: none;
+        }
+
+        .desktop-only-flex {
+            display: flex;
+        }
+
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .booking-container {
+                flex-direction: column;
+            }
+
+            .services-grid.bento {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-only {
+                display: block;
+            }
+
+            .desktop-only-flex {
+                display: none !important;
+            }
+
+            .logo {
+                font-size: 1.1rem;
+                white-space: nowrap;
+                flex-shrink: 1;
+            }
+
+            .open-badge {
+                font-size: 0.55rem;
+                padding: 0.15rem 0.3rem;
+                white-space: nowrap;
+                margin-left: 0.2rem !important;
+            }
+
+            @media (max-width: 400px) {
+                .logo {
+                    font-size: 0.85rem;
+                }
+
+                .open-badge {
+                    display: none;
+                }
+
+                .nav-container {
+                    padding: 0 0.4rem;
+                    gap: 0.4rem;
+                }
+            }
+
+            .services-grid.bento {
+                grid-template-columns: 1fr;
+            }
+
+            .bento-large {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .nav-container {
+                padding: 0 0.8rem;
+                height: 70px;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background-color: #fff;
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding: 2rem 1rem;
+                gap: 1.5rem;
+                transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), left 0.4s ease;
+                z-index: 1000;
+                overflow-y: auto;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links li a {
+                font-size: 1.1rem;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero {
+                flex-direction: column;
+                justify-content: center;
+                text-align: center;
+                padding-top: 80px;
+            }
+
+            .hero-content {
+                padding-right: 0;
+                margin-bottom: 3rem;
+            }
+
+            .hero p {
+                margin: 0 auto 2rem;
+            }
+
+            .hero-image {
+                position: relative;
+                width: 100%;
+                height: 40vh;
+                border-bottom-left-radius: 0;
+            }
+        }
+
+        /* Modal Styles - Glassmorphism */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(51, 44, 39, 0.4);
+            backdrop-filter: blur(8px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 1rem;
+        }
+
+        .modal {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            padding: 3rem 2rem;
+            border-radius: 30px;
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+        }
+
+        .modal h3 {
+            margin-bottom: 2rem;
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            color: var(--clr-text-main);
+        }
+
+        .modal input,
+        .modal select {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1.2rem;
+            border: 1px solid rgba(194, 168, 146, 0.3);
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.5);
+            font-family: var(--font-body);
+            transition: var(--transition);
+        }
+
+        .modal input:focus {
+            outline: none;
+            border-color: var(--clr-accent);
+            background: #fff;
+        }
+
+        .modal button {
+            background: var(--clr-accent-dark);
+            color: #fff;
+            padding: 1rem;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            width: 100%;
+            font-family: var(--font-body);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        .modal button:hover {
+            background: var(--clr-text-main);
+            transform: translateY(-3px);
+        }
+
+        .modal-close {
+            margin-top: 1.5rem;
+            display: inline-block;
+            font-size: 0.85rem;
+            color: var(--clr-text-light);
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Workers Sidebar */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            max-width: 100%;
+            height: 100vh;
+            background: #fff;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.05);
+            z-index: 1500;
+            transition: right 0.3s ease;
+            overflow-y: auto;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar.open {
+            right: 0;
+        }
+
+        .deals-btn {
+            width: auto;
+            margin-top: auto;
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+            align-self: flex-end;
+            margin-bottom: 1rem;
+        }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 1rem;
+        }
+
+        .close-sidebar {
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        .worker-card {
+            background: var(--clr-bg-sec);
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+        }
+
+        .worker-card h4 {
+            margin-bottom: 0.5rem;
+            color: var(--clr-text-main);
+        }
+
+        .worker-card p {
+            font-size: 0.9rem;
+            color: var(--clr-text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .attendance-form {
+            margin-top: 2rem;
+            background: #FAFAFA;
+            padding: 1rem;
+            border-radius: 6px;
+            border: 1px solid #eee;
+        }
+
+        .attendance-form input,
+        .attendance-form select {
+            width: 100%;
+            padding: 0.5rem;
+            margin-bottom: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: var(--font-body);
+        }
+
+        .attendance-form button {
+            background: var(--clr-text-main);
+            color: #fff;
+            border: none;
+            padding: 0.8rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-family: var(--font-body);
+            text-transform: uppercase;
+            margin-top: 0.5rem;
+        }
+
+        .attendance-form button:hover {
+            background: var(--clr-accent-dark);
+        }
+
+        /* Deals Sidebar */
+        .deals-sidebar {
+            position: fixed;
+            top: 0;
+            right: -480px;
+            width: 460px;
+            max-width: 100%;
+            height: 100vh;
+            background: #fff;
+            box-shadow: -5px 0 20px rgba(0, 0, 0, 0.1);
+            z-index: 1600;
+            transition: right 0.35s ease;
+            overflow-y: auto;
+            padding: 0;
+        }
+
+        .deals-sidebar.open {
+            right: 0;
+        }
+
+        .deals-sidebar-header {
+            background: linear-gradient(135deg, #C2A892, #A38671);
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #fff;
+        }
+
+        .deals-sidebar-header h3 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: #fff;
+        }
+
+        .close-deals-sidebar {
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: #fff;
+        }
+
+        .deals-body {
+            padding: 1.5rem;
+        }
+
+        .price-section {
+            margin-bottom: 1.8rem;
+        }
+
+        .price-section-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #C2A892;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 2px dotted #EBEBEB;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.45rem 0;
+            font-size: 0.9rem;
+            color: var(--clr-text-main);
+            border-bottom: 1px dotted #F0EAE4;
+        }
+
+        .price-row span:last-child {
+            font-weight: 700;
+            color: var(--clr-accent-dark);
+        }
+
+        .deals-btn {
+            width: 100%;
+            margin-top: 1.5rem;
+            background: linear-gradient(135deg, #C2A892, #A38671);
+            color: #fff;
+            border: none;
+            padding: 0.9rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: opacity 0.3s;
+        }
+
+        .deals-btn:hover {
+            opacity: 0.85;
+        }
+
+        /* ── Scroll Progress Bar ── */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, #C2A892, #A38671, #C2A892);
+            z-index: 99999;
+            transition: width 0.1s linear;
+        }
+
+        /* ── Open/Closed Badge ── */
+        .open-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .open-badge.open {
+            background: #D4EDDA;
+            color: #155724;
+        }
+
+        .open-badge.closed {
+            background: #F8D7DA;
+            color: #721c24;
+        }
+
+        .open-badge .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+        }
+
+        .open-badge.open .dot {
+            background: #28a745;
+            animation: pulseDot 1.5s infinite;
+        }
+
+        .open-badge.closed .dot {
+            background: #dc3545;
+        }
+
+        @keyframes pulseDot {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1)
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(1.4)
+            }
+        }
+
+        /* ── Stats Section ── */
+        .stats-section {
+            background: linear-gradient(135deg, #332C27, #4a3728);
+            padding: 4rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            color: #fff;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.7s ease;
+        }
+
+        .stat-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stat-number {
+            font-family: var(--font-heading);
+            font-size: 2.8rem;
+            font-weight: 600;
+            color: #C2A892;
+            line-height: 1;
+            margin-bottom: 0.4rem;
+        }
+
+        .stat-label {
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.65);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .stat-icon {
+            font-size: 1.4rem;
+            color: #C2A892;
+            margin-bottom: 0.6rem;
+        }
+
+        /* ── Trending Badge ── */
+        .trending-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: #fff;
+            padding: 0.2rem 0.65rem;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            margin-bottom: 0.7rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* ── Testimonials ── */
+        .testimonials-section {
+            padding: 6rem 0;
+            background: var(--clr-bg-sec);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(194, 168, 146, 0.3);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(163, 134, 113, 0.1);
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .testimonial-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(163, 134, 113, 0.2);
+        }
+
+        .stars {
+            color: #f0a500;
+            font-size: 0.95rem;
+            margin-bottom: 0.9rem;
+            letter-spacing: 2px;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: var(--clr-text-light);
+            line-height: 1.8;
+            margin-bottom: 1.4rem;
+            font-size: 0.93rem;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .author-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #fff;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+
+        .author-name {
+            font-weight: 700;
+            font-size: 0.88rem;
+            color: var(--clr-text-main);
+        }
+
+        .author-tag {
+            font-size: 0.76rem;
+            color: var(--clr-accent-dark);
+        }
+
+        /* ── WhatsApp Float ── */
+        #wa-btn {
+            position: fixed;
+            bottom: 6.5rem;
+            left: 1.5rem;
+            z-index: 8888;
+            width: 54px;
+            height: 54px;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.45rem;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.45);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            animation: waPulse 2.5s infinite;
+        }
+
+        #wa-btn:hover {
+            transform: scale(1.15);
+        }
+
+        @keyframes waPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 8px 25px rgba(37, 211, 102, 0.45)
+            }
+
+            50% {
+                box-shadow: 0 8px 35px rgba(37, 211, 102, 0.7), 0 0 0 8px rgba(37, 211, 102, 0.1)
+            }
+        }
+
+        /* ── Confetti Canvas ── */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 99998;
+            display: none;
+        }
+
+        /* ── Reveal on scroll ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media(max-width:768px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div id="scroll-progress"></div>
+    <canvas id="confetti-canvas"></canvas>
+    <!-- Header -->
+    <header id="header">
+        <div class="container nav-container">
+            <a href="#" class="logo">Glamorous.</a>
+            <span id="open-badge" class="open-badge open" style="margin-left:0.5rem;"><span class="dot"></span><span
+                    id="open-label">Open Now</span></span>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#book">Book</a></li>
+                <li><a href="#deals">Deals</a></li>
+                <li id="workers-nav-item"><a href="#" id="workers-btn">Workers</a></li>
+                <!-- Mobile only links -->
+                <li class="mobile-only"><a href="#" id="mobile-profile-btn"><i class="fas fa-user"></i> My Profile</a>
+                </li>
+                <li class="mobile-only"><a href="#book"><i class="fas fa-calendar-check"></i> Book Now</a></li>
+                <li class="mobile-only"><a href="#" id="mobile-logout-btn" style="color: #d9534f;"><i
+                            class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+
+            <div style="display: flex; align-items: center; gap: 0.8rem;">
+                <button id="notif-bell-btn" onclick="forceCheckNotifications()" title="Check booking status" style="
+                    position:relative; background: linear-gradient(135deg,#C2A892,#A38671);
+                    color:#fff; border:none; border-radius:50%; width:38px; height:38px;
+                    cursor:pointer; font-size:1rem; display:flex; align-items:center;
+                    justify-content:center; transition:all 0.3s ease; flex-shrink:0;
+                "><i class="fas fa-bell"></i>
+                    <span id="notif-dot"
+                        style="display:none;position:absolute;top:2px;right:2px;width:10px;height:10px;background:#e74c3c;border-radius:50%;border:2px solid #fff;"></span>
+                </button>
+
+                <div class="desktop-only-flex" style="display: flex; align-items: center; gap: 0.8rem;">
+                    <a href="#" id="profile-btn"
+                        style="background-color: #5C3317; color: white; padding: 0.6rem 1.2rem; border-radius: 4px; text-decoration: none; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; transition: background-color 0.3s ease;"><i
+                            class="fas fa-user" style="margin-right: 5px;"></i> My Profile</a>
+                    <a href="#" id="logout-btn"
+                        style="background-color: #d9534f; color: white; padding: 0.6rem 1.2rem; border-radius: 4px; text-decoration: none; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; transition: background-color 0.3s ease;"><i
+                            class="fas fa-sign-out-alt" style="margin-right: 5px;"></i> Logout</a>
+                    <a href="#book"><button class="book-btn">Book Now</button></a>
+                </div>
+
+                <div class="menu-toggle" id="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container" style="display: flex; height: 100%; position: relative;">
+            <div class="hero-content" style="align-self: center;">
+                <h1>Discover your <span>inner glow</span></h1>
+                <p>Experience luxury beauty services in a calming, sophisticated environment tailored to help you relax
+                    and feel your absolute best.</p>
+                <a href="#services"><button class="book-btn" style="padding: 1rem 2rem; font-size: 1rem;">Our
+                        Services</button></a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="model.png" alt="Model holding a blush brush">
+        </div>
+    </section>
+
+    <!-- Deals Section -->
+    <section id="deals" class="deals" style="padding: 6rem 0; background-color: #fff; text-align: center;">
+        <div class="container">
+            <div class="section-header" style="margin-bottom: 3rem;">
+                <h2>Price List & Deals</h2>
+                <p>Explore our comprehensive list of services and special offers.</p>
+            </div>
+            <!-- Please save your image as price_list.png in the same folder -->
+            <img src="price_list.png" alt="Beauty Salon Price List"
+                style="max-width: 100%; border-radius: 8px; box-shadow: 0 15px 40px rgba(0,0,0,0.08); margin: 0 auto; display: block;">
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fas fa-smile"></i></div>
+                    <div class="stat-number" data-target="1200">0</div>
+                    <div class="stat-label">Happy Clients</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fas fa-award"></i></div>
+                    <div class="stat-number" data-target="10">0</div>
+                    <div class="stat-label">Years of Excellence</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fas fa-star"></i></div>
+                    <div class="stat-number" data-target="98">0</div>
+                    <div class="stat-label">% Satisfaction</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fas fa-scissors"></i></div>
+                    <div class="stat-number" data-target="5">0</div>
+                    <div class="stat-label">Expert Stylists</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Premium Services</h2>
+                <p>We offer a wide range of beauty and relaxation treatments using top-tier products to guarantee
+                    exceptional results.</p>
+            </div>
+
+            <div class="services-grid bento reveal">
+                <!-- Service 1 (Large) -->
+                <div class="service-card bento-large">
+                    <div class="trending-badge">🔥 Most Popular</div>
+                    <i class="fas fa-cut service-icon" style="font-size: 4rem;"></i>
+                    <h3 style="font-size: 2rem;">Master Hair Styling</h3>
+                    <p>Experience the pinnacle of hair care with our senior stylists. From creative coloring to
+                        precision architectural cuts, we redefine your look with sophistication and flair.</p>
+                    <span class="service-price" style="font-size: 1.5rem;">From $85</span>
+                    <a href="#book"><button class="book-this-btn" onclick="selectService('hair')">Book Master
+                            Session</button></a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card">
+                    <div class="trending-badge">✨ Trending</div>
+                    <i class="fas fa-spa service-icon"></i>
+                    <h3>Hydra-Facial Luxe</h3>
+                    <p>Deep cleansing and hydration for a red-carpet ready glow.</p>
+                    <span class="service-price">From $120</span>
+                    <a href="#book"><button class="book-this-btn" onclick="selectService('skin')">Book Now</button></a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card">
+                    <i class="fas fa-hands service-icon"></i>
+                    <h3>Nail Artistry</h3>
+                    <p>Bespoke hand-painted designs and structural gel manicures.</p>
+                    <span class="service-price">From $55</span>
+                    <a href="#book"><button class="book-this-btn" onclick="selectService('nails')">Book Now</button></a>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card">
+                    <i class="fas fa-eye service-icon"></i>
+                    <h3>Lash & Brow</h3>
+                    <p>Lash lifts and HD brow shaping for an effortless gaze.</p>
+                    <span class="service-price">From $45</span>
+                    <a href="#book"><button class="book-this-btn" onclick="selectService('other')">Book Now</button></a>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="service-card">
+                    <i class="fas fa-magic service-icon"></i>
+                    <h3>Bridal Glow</h3>
+                    <p>Complete transformation for your most special day.</p>
+                    <span class="service-price">Consultation Free</span>
+                    <a href="#book"><button class="book-this-btn" onclick="selectService('other')">Get
+                            Quote</button></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery" style="padding: 6rem 0; background-color: #fff;">
+        <div class="container">
+            <div class="section-header" style="text-align: center;">
+                <h2 class="reveal">Our Gallery</h2>
+                <p class="reveal">A glimpse into our world of beauty and elegance.</p>
+            </div>
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 3rem;">
+                <div class="reveal"
+                    style="border-radius: 15px; overflow: hidden; height: 300px; box-shadow: 0 10px 20px rgba(0,0,0,0.05);">
+                    <img src="https://images.unsplash.com/photo-1562322103-2debdad0b85a?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                        alt="Salon Interior"
+                        style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;"
+                        onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                </div>
+                <div class="reveal"
+                    style="border-radius: 15px; overflow: hidden; height: 300px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); transition-delay: 0.1s;">
+                    <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                        alt="Hair Styling"
+                        style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;"
+                        onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                </div>
+                <div class="reveal"
+                    style="border-radius: 15px; overflow: hidden; height: 300px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); transition-delay: 0.2s;">
+                    <img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                        alt="Facial Treatment"
+                        style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;"
+                        onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                </div>
+                <div class="reveal"
+                    style="border-radius: 15px; overflow: hidden; height: 300px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); transition-delay: 0.3s;">
+                    <img src="https://images.unsplash.com/photo-1607779097040-26e80aa78e66?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                        alt="Nail Art"
+                        style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;"
+                        onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-header" style="text-align:center;">
+                <h2 class="reveal">What Our Clients Say</h2>
+                <p class="reveal">Real experiences from our valued guests.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Absolutely love coming here! The hair treatment left my hair silky
+                        smooth for weeks. The staff is warm and professional — 10/10 would recommend!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" style="background:linear-gradient(135deg,#C2A892,#A38671);">SA</div>
+                        <div>
+                            <div class="author-name">Sara Ahmed</div>
+                            <div class="author-tag">Hair Styling Client</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" style="transition-delay:0.15s;">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"The facial was absolutely divine. I walked out glowing! Glamorous is my
+                        go-to salon now — nothing else compares to the level of care they provide."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" style="background:linear-gradient(135deg,#f7931e,#ff6b35);">MK</div>
+                        <div>
+                            <div class="author-name">Maria Khan</div>
+                            <div class="author-tag">Skin Care Client</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" style="transition-delay:0.3s;">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Best nail art in town! They are so creative and detail-oriented. The
+                        booking system is super easy to use and the confirmation notification was a nice touch!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" style="background:linear-gradient(135deg,#667eea,#764ba2);">ZN</div>
+                        <div>
+                            <div class="author-name">Zara Noor</div>
+                            <div class="author-tag">Nail Care Client</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="book" class="booking">
+        <div class="container booking-container">
+            <div class="booking-text">
+                <h2>Ready for a change?</h2>
+                <h2 style="font-style: italic; color: var(--clr-accent-dark); margin-bottom: 1.5rem;">Book your
+                    appointment.</h2>
+                <p style="color: var(--clr-text-light); margin-bottom: 2rem;">Secure your spot at Glamorous today. Fill
+                    out the form, and our reception team will contact you to confirm your desired time.</p>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <h4 style="font-family: var(--font-body); font-weight: 700; margin-bottom: 0.5rem;">Opening Hours
+                    </h4>
+                    <p style="color: var(--clr-text-light); font-size: 0.9rem;">Mon - Fri: 9:00 AM - 8:00 PM</p>
+                    <p style="color: var(--clr-text-light); font-size: 0.9rem;">Saturday: 10:00 AM - 6:00 PM</p>
+                    <p style="color: var(--clr-text-light); font-size: 0.9rem;">Sunday: Closed</p>
+                </div>
+            </div>
+
+            <div class="booking-form">
+                <form id="appointment-form">
+                    <div class="form-group">
+                        <input type="text" id="name" placeholder="Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" placeholder="Email Address" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="phone" placeholder="Phone Number (for SMS confirmation)" required>
+                    </div>
+                    <div class="form-group">
+                        <select id="service" required>
+                            <option value="" disabled selected>Select a Service</option>
+                            <option value="hair">Hair Styling</option>
+                            <option value="skin">Skin Care</option>
+                            <option value="nails">Nail Care</option>
+                            <option value="other">Other / Consultation</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <input type="date" id="date" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Book Now</button>
+                    <p id="form-message"
+                        style="margin-top: 1rem; text-align: center; font-size: 0.9rem; display: none; color: #28a745;">
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">Glamorous.</div>
+            <p class="footer-text">Elevating your beauty with elegance and care.</p>
+
+            <div class="social-links">
+                <a href="#"><i class="fab fa-instagram fa-lg"></i></a>
+                <a href="#"><i class="fab fa-facebook-f fa-lg"></i></a>
+                <a href="#"><i class="fab fa-pinterest-p fa-lg"></i></a>
+            </div>
+
+            <div class="copyright">
+                &copy; <span id="year"></span> Glamorous Salon & Spa. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a id="wa-btn" href="https://wa.me/1234567890" target="_blank" title="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Back to Top -->
+    <div id="back-to-top" title="Back to Top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+
+
+    <!-- Workers Sidebar -->
+    <div class="sidebar" id="workers-sidebar">
+        <div class="sidebar-header">
+            <h3>Workers & Attendance</h3>
+            <i class="fas fa-times close-sidebar" id="close-sidebar"></i>
+        </div>
+
+        <div id="workers-list">
+            <!-- Worker 1 -->
+            <div class="worker-card">
+                <h4>Sarah Jenkins</h4>
+                <p>Role: Hair Stylist</p>
+                <p>Status: <span style="color: green; font-weight: bold;">Present</span></p>
+            </div>
+            <!-- Worker 2 -->
+            <div class="worker-card">
+                <h4>Michael Chen</h4>
+                <p>Role: Skin Care Specialist</p>
+                <p>Status: <span style="color: green; font-weight: bold;">Present</span></p>
+            </div>
+        </div>
+
+        <div class="attendance-form">
+            <h4 style="margin-bottom: 1rem;">Update Attendance</h4>
+            <input type="text" id="worker-name" placeholder="Worker Name">
+            <select id="worker-role">
+                <option value="Hair Stylist">Hair Stylist</option>
+                <option value="Nail Technician">Nail Technician</option>
+                <option value="Skin Care Specialist">Skin Care Specialist</option>
+                <option value="Receptionist">Receptionist</option>
+            </select>
+            <select id="worker-status">
+                <option value="Present">Present</option>
+                <option value="Absent">Absent</option>
+                <option value="On Leave">On Leave</option>
+            </select>
+            <button id="add-worker-btn">Save Record</button>
+        </div>
+
+        <!-- Deals Button inside Workers Sidebar -->
+        <button class="deals-btn" id="open-deals-sidebar-btn">
+            <i class="fas fa-tags"></i> View Deals & Price List
+        </button>
+    </div>
+
+    <!-- Deals Price List Sidebar -->
+    <div class="deals-sidebar" id="deals-sidebar">
+        <div class="deals-sidebar-header">
+            <h3><i class="fas fa-tags" style="margin-right:8px;"></i>Price List</h3>
+            <i class="fas fa-times close-deals-sidebar" id="close-deals-sidebar"></i>
+        </div>
+        <div class="deals-body">
+            <p
+                style="font-family: var(--font-heading); font-size: 1.4rem; text-align: center; color: var(--clr-accent-dark); margin-bottom: 1.5rem; font-style: italic;">
+                Beauty Salon</p>
+
+            <!-- Make Up -->
+            <div class="price-section">
+                <div class="price-section-title">💄 Make Up</div>
+                <div class="price-row"><span>Cleanse, Make Up &amp; Lashes</span><span>$45</span></div>
+                <div class="price-row"><span>Cleanse &amp; Make Up</span><span>$35</span></div>
+                <div class="price-row"><span>Make Up Lessons</span><span>$60</span></div>
+            </div>
+
+            <!-- Eye Care -->
+            <div class="price-section">
+                <div class="price-section-title">👁 Eye Care</div>
+                <div class="price-row"><span>Eyebrow Wax &amp; Shape</span><span>$25</span></div>
+                <div class="price-row"><span>Eyebrow Tint</span><span>$35</span></div>
+                <div class="price-row"><span>Full Set of Lashes</span><span>$25</span></div>
+            </div>
+
+            <!-- Nail Services -->
+            <div class="price-section">
+                <div class="price-section-title">💅 Nail Services</div>
+                <div class="price-row"><span>Basic Manicure</span><span>$45</span></div>
+                <div class="price-row"><span>Luxury Manicure</span><span>$55</span></div>
+                <div class="price-row"><span>Basic Pedicure</span><span>$55</span></div>
+                <div class="price-row"><span>Gel Polish Manicure</span><span>$25</span></div>
+                <div class="price-row"><span>Luxury Gel Polish Manicure</span><span>$45</span></div>
+                <div class="price-row"><span>Luxury Gel Polish Pedicure</span><span>$55</span></div>
+            </div>
+
+            <!-- Hair Services -->
+            <div class="price-section">
+                <div class="price-section-title">✂️ Hair Services</div>
+                <div class="price-row"><span>Blow Dry</span><span>$35</span></div>
+                <div class="price-row"><span>Formal Hair Cut</span><span>$55</span></div>
+                <div class="price-row"><span>Men Hair Cut</span><span>$55</span></div>
+                <div class="price-row"><span>Haircut &amp; Style</span><span>$85</span></div>
+                <div class="price-row"><span>Hair Cut &amp; Blow Dry</span><span>$95</span></div>
+                <div class="price-row"><span>Root Color Touch Up</span><span>$55</span></div>
+            </div>
+
+            <!-- Skin Care -->
+            <div class="price-section">
+                <div class="price-section-title">🌿 Skin Care</div>
+                <div class="price-row"><span>Basic Facial</span><span>$65</span></div>
+                <div class="price-row"><span>Deep Cleanse Facial</span><span>$85</span></div>
+                <div class="price-row"><span>Anti-Aging Treatment</span><span>$95</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── Booking Confirmed Toast ── -->
+    <div id="confirm-toast" style="
+        display: none;
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        z-index: 9999;
+        background: #fff;
+        border-radius: 14px;
+        box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+        width: 340px;
+        max-width: 92vw;
+        overflow: hidden;
+        border-top: 5px solid #A38671;
+    ">
+        <div style="display:flex; align-items:flex-start; gap:0.9rem; padding:1.2rem 1.3rem;">
+            <div style="
+                width:44px; height:44px; flex-shrink:0;
+                background: linear-gradient(135deg, #C2A892, #A38671);
+                border-radius:50%;
+                display:flex; align-items:center; justify-content:center;
+                font-size:1.2rem; color:#fff;">
+                ✅
+            </div>
+            <div style="flex:1;">
+                <div style="font-weight:700; font-size:0.95rem; color:#332C27; margin-bottom:0.4rem;">
+                    Appointment Confirmed!
+                </div>
+                <p id="confirm-toast-msg" style="font-size:0.85rem; color:#665D56; line-height:1.6; margin:0;"></p>
+            </div>
+            <button onclick="closeConfirmToast()"
+                style="background:none;border:none;cursor:pointer;color:#ccc;font-size:1.1rem;flex-shrink:0;">✕</button>
+        </div>
+    </div>
+
+    <!-- Customer Profile Modal -->
+    <div class="modal-overlay" id="profile-modal">
+        <div class="modal">
+            <h3>My Customer Profile</h3>
+            <p style="font-size: 0.9rem; color: var(--clr-text-light); margin-bottom: 1.5rem;">Create or update your
+                account details.</p>
+
+            <input type="text" id="profile-name" placeholder="Full Name">
+            <input type="email" id="profile-email" placeholder="Email Address">
+            <input type="tel" id="profile-phone" placeholder="Phone Number">
+            <select id="profile-preference"
+                style="width: 100%; padding: 0.8rem; margin-bottom: 1.5rem; border: 1px solid #ddd; border-radius: 4px; font-family: var(--font-body);">
+                <option value="" disabled selected>Preferred Service</option>
+                <option value="Hair Styling">Hair Styling</option>
+                <option value="Skin Care">Skin Care</option>
+                <option value="Nail Care">Nail Care</option>
+            </select>
+
+            <button id="save-profile-btn">Save Profile</button>
+
+            <!-- My Appointments Section -->
+            <div id="my-appointments-section"
+                style="margin-top: 2rem; border-top: 1px solid #eee; padding-top: 1.5rem; text-align: left; display: none;">
+                <h4 style="font-family: var(--font-heading); color: var(--clr-text-main); margin-bottom: 1rem;">My
+                    Appointments</h4>
+                <div id="my-appointments-list" style="max-height: 150px; overflow-y: auto; font-size: 0.85rem;"></div>
+            </div>
+
+            <div class="modal-close" id="close-profile-modal">Close</div>
+            <p id="profile-success-msg" style="color: #28a745; font-size: 0.85rem; margin-top: 1rem; display: none;">
+                Profile saved successfully!</p>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+
+        // Back to Top Logic
+        const backToTop = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTop.style.display = 'flex';
+            } else {
+                backToTop.style.display = 'none';
+            }
+        });
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Magnetic Button Effect
+        document.querySelectorAll('.book-btn, .submit-btn, .book-this-btn').forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = '';
+            });
+        });
+
+        // Select Service Function
+        window.selectService = function (val) {
+            const select = document.getElementById('service');
+            if (select) select.value = val;
+        };
+
+        // Header scroll effect & Progress Bar
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            const scrollProgress = document.getElementById('scroll-progress');
+            const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+
+            if (scrollProgress) scrollProgress.style.width = scrolled + '%';
+
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 5px 20px rgba(0,0,0,0.05)';
+                header.style.backgroundColor = 'rgba(250, 250, 250, 0.98)';
+            } else {
+                header.style.boxShadow = 'none';
+                header.style.backgroundColor = 'rgba(250, 250, 250, 0.95)';
+            }
+        });
+
+        // Open/Closed Status Logic
+        function updateOpenStatus() {
+            // NOTE: To always show 'Open' during testing, set ForceOpen = true
+            const ForceOpen = true;
+
+            const now = new Date();
+            const day = now.getDay();
+            const hour = now.getHours();
+            const badge = document.getElementById('open-badge');
+            const label = document.getElementById('open-label');
+
+            let isOpen = false;
+            let statusText = "";
+
+            if (ForceOpen) {
+                isOpen = true;
+                statusText = "Open 24/7 (Testing Mode)";
+            } else {
+                if (day >= 1 && day <= 5) { // Mon-Fri
+                    if (hour >= 9 && hour < 20) { isOpen = true; statusText = "Open Now"; }
+                    else { statusText = "Closed • Opens at 9 AM"; }
+                } else if (day === 6) { // Sat
+                    if (hour >= 10 && hour < 18) { isOpen = true; statusText = "Open Now"; }
+                    else { statusText = "Closed • Opens at 10 AM"; }
+                } else {
+                    statusText = "Closed • Opens Monday 9 AM";
+                }
+            }
+
+            if (badge && label) {
+                if (isOpen) {
+                    badge.className = 'open-badge open';
+                    label.textContent = statusText;
+                } else {
+                    badge.className = 'open-badge closed';
+                    label.textContent = statusText;
+                }
+            }
+        }
+        updateOpenStatus();
+        setInterval(updateOpenStatus, 60000);
+
+        // Stats Counter Logic
+        const stats = document.querySelectorAll('.stat-number');
+        const statsSection = document.querySelector('.stats-section');
+        let statsStarted = false;
+
+        function startStats() {
+            stats.forEach(stat => {
+                const target = parseInt(stat.getAttribute('data-target'));
+                const increment = target / 50;
+                let current = 0;
+
+                const updateCount = () => {
+                    if (current < target) {
+                        current += increment;
+                        stat.textContent = Math.ceil(current) + (target === 98 ? '%' : '+');
+                        setTimeout(updateCount, 30);
+                    } else {
+                        stat.textContent = target + (target === 98 ? '%' : '+');
+                    }
+                };
+                updateCount();
+            });
+        }
+
+        // Intersection Observer for Reveal Animations
+        const revealCallback = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    if (entry.target.classList.contains('stats-section') && !statsStarted) {
+                        statsStarted = true;
+                        startStats();
+                    }
+                    if (entry.target.classList.contains('stat-item')) {
+                        entry.target.classList.add('visible');
+                    }
+                }
+            });
+        };
+
+        const observer = new IntersectionObserver(revealCallback, { threshold: 0.15 });
+        document.querySelectorAll('.reveal, .testimonial-card, .stat-item, .stats-section').forEach(el => observer.observe(el));
+
+        // Confetti Animation Logic
+        function fireConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            if (!canvas) return;
+            canvas.style.display = 'block';
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            let particles = [];
+            const colors = ['#C2A892', '#A38671', '#332C27', '#f7931e', '#ff6b35'];
+
+            for (let i = 0; i < 150; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    size: Math.random() * 7 + 3,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speed: Math.random() * 3 + 2,
+                    angle: Math.random() * 6.28
+                });
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, 6.28);
+                    ctx.fill();
+                    p.y += p.speed;
+                    p.x += Math.sin(p.angle) * 2;
+                    p.angle += 0.05;
+                });
+                if (particles[0].y < canvas.height + 100) {
+                    requestAnimationFrame(draw);
+                } else {
+                    canvas.style.display = 'none';
+                }
+            }
+            draw();
+        }
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu');
+        const navLinks = document.getElementById('nav-links');
+        const icon = mobileMenuBtn.querySelector('i');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-links li a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            });
+        });
+
+        // Appointment Form Submission Logic
+        const form = document.getElementById('appointment-form');
+        const formMessage = document.getElementById('form-message');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Collect all field values
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const service = document.getElementById('service').value;
+            const date = document.getElementById('date').value;
+
+            if (!phone) {
+                alert('Please enter your phone number for SMS confirmation.');
+                return;
+            }
+
+            // Build appointment object and save to localStorage
+            const appointment = {
+                id: Date.now().toString(),
+                name: name,
+                email: email,
+                phone: phone,
+                service: service,
+                date: date,
+                bookedAt: new Date().toISOString(),
+                status: 'Pending',
+                smsShown: false
+            };
+
+            const existing = JSON.parse(localStorage.getItem('glamorous_appointments') || '[]');
+            existing.push(appointment);
+            localStorage.setItem('glamorous_appointments', JSON.stringify(existing));
+
+            // Show success message
+            formMessage.style.display = 'block';
+            formMessage.textContent = `🎉 Thank you, ${name}! Your booking request has been sent. Our team will contact you soon.`;
+            formMessage.style.color = 'green';
+
+            fireConfetti();
+
+            // Reset form
+            form.reset();
+
+            // Hide message after 5 seconds
+            setTimeout(() => {
+                formMessage.style.display = 'none';
+            }, 5000);
+        });
+
+        // Workers Sidebar Logic
+        const workersBtn = document.getElementById('workers-btn');
+        const workersSidebar = document.getElementById('workers-sidebar');
+        const closeSidebar = document.getElementById('close-sidebar');
+
+        workersBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            workersSidebar.classList.add('open');
+        });
+
+        closeSidebar.addEventListener('click', () => {
+            workersSidebar.classList.remove('open');
+        });
+
+        // Deals Sidebar Logic
+        const openDealsSidebarBtn = document.getElementById('open-deals-sidebar-btn');
+        const dealsSidebar = document.getElementById('deals-sidebar');
+        const closeDealsSidebar = document.getElementById('close-deals-sidebar');
+
+        openDealsSidebarBtn.addEventListener('click', () => {
+            dealsSidebar.classList.add('open');
+        });
+
+        closeDealsSidebar.addEventListener('click', () => {
+            dealsSidebar.classList.remove('open');
+        });
+
+        // Add Attendance Logic
+        const addWorkerBtn = document.getElementById('add-worker-btn');
+        const workersList = document.getElementById('workers-list');
+
+        addWorkerBtn.addEventListener('click', () => {
+            const name = document.getElementById('worker-name').value;
+            const role = document.getElementById('worker-role').value;
+            const status = document.getElementById('worker-status').value;
+
+            if (name.trim() === '') {
+                alert('Please enter a worker name');
+                return;
+            }
+
+            const statusColor = status === 'Present' ? 'green' : (status === 'Absent' ? '#d9534f' : '#f0ad4e');
+
+            const workerHTML = `
+                <div class="worker-card">
+                    <h4>${name}</h4>
+                    <p>Role: ${role}</p>
+                    <p>Status: <span style="color: ${statusColor}; font-weight: bold;">${status}</span></p>
+                </div>
+            `;
+
+            // Append to list
+            workersList.insertAdjacentHTML('beforeend', workerHTML);
+
+            // Clear input
+            document.getElementById('worker-name').value = '';
+        });
+
+        // Profile Modal Logic
+        const profileBtn = document.getElementById('profile-btn');
+        const mobileProfileBtn = document.getElementById('mobile-profile-btn');
+        const profileModal = document.getElementById('profile-modal');
+        const closeProfileModal = document.getElementById('close-profile-modal');
+        const saveProfileBtn = document.getElementById('save-profile-btn');
+        const profileSuccessMsg = document.getElementById('profile-success-msg');
+
+        const openProfile = (e) => {
+            if (e) e.preventDefault();
+            loadMyAppointments();
+            profileModal.style.display = 'flex';
+        };
+
+        if (profileBtn) profileBtn.addEventListener('click', openProfile);
+        if (mobileProfileBtn) mobileProfileBtn.addEventListener('click', openProfile);
+
+        // Load current profile on page load if exists
+        const currentUserEmail = localStorage.getItem('glamorous_current_email');
+        if (currentUserEmail) {
+            const allProfiles = JSON.parse(localStorage.getItem('glamorous_profiles') || '[]');
+            const p = allProfiles.find(x => x.email === currentUserEmail);
+            if (p) {
+                document.getElementById('profile-name').value = p.name || '';
+                document.getElementById('profile-email').value = p.email || '';
+                document.getElementById('profile-phone').value = p.phone || '';
+                document.getElementById('profile-preference').value = p.preference || '';
+                document.getElementById('profile-btn').innerHTML = `<i class="fas fa-user-check" style="margin-right:5px;"></i> ${p.name.split(' ')[0]}`;
+            }
+        }
+
+        function loadMyAppointments() {
+            const email = document.getElementById('profile-email').value.trim();
+            const section = document.getElementById('my-appointments-section');
+            const list = document.getElementById('my-appointments-list');
+
+            if (!email) { section.style.display = 'none'; return; }
+
+            const SL = { hair: 'Hair Styling', skin: 'Skin Care', nails: 'Nail Care', other: 'Other / Consultation' };
+            const appts = JSON.parse(localStorage.getItem('glamorous_appointments') || '[]');
+            const myAppts = appts.filter(a => a.email && a.email.toLowerCase() === email.toLowerCase());
+
+            section.style.display = 'block';
+            if (!myAppts.length) {
+                list.innerHTML = '<p style="color:var(--clr-text-light);font-style:italic;">No appointments found.</p>';
+                return;
+            }
+
+            list.innerHTML = myAppts.map(a => {
+                let color = '#856404', bg = '#FFF3CD';
+                if (a.status === 'Confirmed') { color = '#0C5460'; bg = '#D1ECF1'; }
+                if (a.status === 'Done') { color = '#155724'; bg = '#D4EDDA'; }
+                const svcLabel = SL[a.service] || a.service || '—';
+                const dateStr = a.date ? new Date(a.date + 'T00:00:00').toLocaleDateString('en-GB', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) : 'No date';
+                return `
+                    <div style="background:#FAFAFA;border:1px solid #eee;border-radius:6px;padding:0.8rem;margin-bottom:0.5rem;display:flex;justify-content:space-between;align-items:center;">
+                        <div>
+                            <div style="font-weight:700;color:var(--clr-text-main);margin-bottom:0.2rem;">${svcLabel}</div>
+                            <div style="color:var(--clr-text-light);font-size:0.8rem;"><i class="fas fa-calendar-day"></i> ${dateStr}</div>
+                        </div>
+                        <div style="background:${bg};color:${color};padding:0.2rem 0.6rem;border-radius:20px;font-weight:700;font-size:0.75rem;">${a.status}</div>
+                    </div>`;
+            }).join('');
+        }
+
+        profileBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            loadMyAppointments();
+            profileModal.style.display = 'flex';
+        });
+
+        closeProfileModal.addEventListener('click', () => {
+            profileModal.style.display = 'none';
+            profileSuccessMsg.style.display = 'none';
+        });
+
+        saveProfileBtn.addEventListener('click', () => {
+            const name = document.getElementById('profile-name').value.trim();
+            const email = document.getElementById('profile-email').value.trim();
+            const phone = document.getElementById('profile-phone').value.trim();
+            const preference = document.getElementById('profile-preference').value;
+
+            if (!name) { alert('Please enter at least your name.'); return; }
+
+            const newProfile = { id: Date.now().toString(), name, email, phone, preference: preference || 'Not specified', date: new Date().toISOString() };
+            const existing = JSON.parse(localStorage.getItem('glamorous_profiles') || '[]');
+            existing.push(newProfile);
+            localStorage.setItem('glamorous_profiles', JSON.stringify(existing));
+            localStorage.setItem('glamorous_current_email', email);
+
+            loadMyAppointments();
+            document.getElementById('profile-btn').innerHTML = `<i class="fas fa-user-check" style="margin-right:5px;"></i> ${name.split(' ')[0]}`;
+            profileSuccessMsg.textContent = '✓ Profile saved!';
+            profileSuccessMsg.style.display = 'block';
+            setTimeout(() => { profileModal.style.display = 'none'; profileSuccessMsg.style.display = 'none'; }, 2000);
+        });
+
+        // ── Notification Toast Functions (global so onclick works) ────────
+        window.closeConfirmToast = function () {
+            const toast = document.getElementById('confirm-toast');
+            toast.style.transition = 'all 0.4s ease';
+            toast.style.opacity = '0';
+            toast.style.transform = 'translateX(120%)';
+            setTimeout(() => { toast.style.display = 'none'; }, 400);
+        };
+
+        function showConfirmToast(clientName, service, date) {
+            const toast = document.getElementById('confirm-toast');
+            const msg = document.getElementById('confirm-toast-msg');
+            if (!toast || !msg) return;
+            const firstName = (clientName || 'Guest').split(' ')[0];
+            msg.textContent = `Dear ${firstName}, your appointment for ${service} is confirmed! Please visit us on ${date}. We look forward to seeing you! 😊`;
+            toast.style.display = 'block';
+            toast.style.opacity = '0';
+            toast.style.transform = 'translateX(120%)';
+            toast.style.transition = 'none';
+            // Force reflow then animate in
+            void toast.offsetWidth;
+            toast.style.transition = 'all 0.5s cubic-bezier(0.34,1.56,0.64,1)';
+            setTimeout(() => {
+                toast.style.opacity = '1';
+                toast.style.transform = 'translateX(0)';
+            }, 20);
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => window.closeConfirmToast(), 12000);
+        }
+
+        // ── Read from dedicated notifications key (set by admin on approval) ──
+        function checkForConfirmedAppointments() {
+            const notifications = JSON.parse(localStorage.getItem('glamorous_notifications') || '[]');
+            let changed = false;
+            notifications.forEach(n => {
+                if (!n.shown) {
+                    n.shown = true;
+                    changed = true;
+                    showConfirmToast(n.name || 'Guest', n.service || 'your service', n.date || 'the scheduled date');
+                    // Show red dot on bell briefly
+                    const dot = document.getElementById('notif-dot');
+                    if (dot) { dot.style.display = 'block'; setTimeout(() => { dot.style.display = 'none'; }, 15000); }
+                }
+            });
+            if (changed) localStorage.setItem('glamorous_notifications', JSON.stringify(notifications));
+        }
+
+        // Bell button — manually trigger check
+        window.forceCheckNotifications = function () {
+            // Reset all notifications so they re-show
+            const notifications = JSON.parse(localStorage.getItem('glamorous_notifications') || '[]');
+            const pending = notifications.filter(n => !n.shown);
+            if (pending.length > 0) {
+                // There are unseen ones — run the check
+                checkForConfirmedAppointments();
+            } else if (notifications.length > 0) {
+                // All seen — re-show the last one
+                const last = notifications[notifications.length - 1];
+                showConfirmToast(last.name || 'Guest', last.service || 'your service', last.date || 'the scheduled date');
+            } else {
+                // No notifications at all
+                const toast = document.getElementById('confirm-toast');
+                const msg = document.getElementById('confirm-toast-msg');
+                if (toast && msg) {
+                    msg.textContent = 'No confirmed appointments yet. You will be notified here as soon as your booking is approved! 😊';
+                    toast.style.display = 'block';
+                    toast.style.opacity = '0';
+                    toast.style.transform = 'translateX(120%)';
+                    toast.style.transition = 'none';
+                    void toast.offsetWidth;
+                    toast.style.transition = 'all 0.5s cubic-bezier(0.34,1.56,0.64,1)';
+                    setTimeout(() => { toast.style.opacity = '1'; toast.style.transform = 'translateX(0)'; }, 20);
+                    clearTimeout(window._toastTimer);
+                    window._toastTimer = setTimeout(() => window.closeConfirmToast(), 6000);
+                }
+            }
+        };
+
+        // Run immediately on page load, then every 3 seconds
+        checkForConfirmedAppointments();
+        setInterval(checkForConfirmedAppointments, 3000);
+
+        // Session Check & Logout
+        const logoutBtn = document.getElementById('logout-btn');
+        const mobileLogoutBtn = document.getElementById('mobile-logout-btn');
+        if (!localStorage.getItem('glamorous_current_email')) {
+            window.location.href = 'index.html';
+        }
+
+        const performLogout = (e) => {
+            e.preventDefault();
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('glamorous_current_email');
+                localStorage.removeItem('glamorous_current_name');
+                window.location.href = 'index.html';
+            }
+        };
+
+        if (logoutBtn) logoutBtn.addEventListener('click', performLogout);
+        if (mobileLogoutBtn) mobileLogoutBtn.addEventListener('click', performLogout);
+    </script>
+</body>
+
+</html>
